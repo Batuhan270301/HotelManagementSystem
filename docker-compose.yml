@@ -1,0 +1,45 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: hotel-database
+    environment:
+      POSTGRES_DB: HotelManagementDB_UTF8
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d HotelManagementDB_UTF8"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./HotelManagement.API
+      dockerfile: Dockerfile
+    container_name: hotel-api
+    ports:
+      - "5081:8080"
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=HotelManagementDB_UTF8;Username=postgres;Password=${POSTGRES_PASSWORD}"
+      Jwt__Key: ${JWT_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./hotel-web
+      dockerfile: Dockerfile
+    container_name: hotel-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

@@ -1,0 +1,139 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #2b080d, #090909 65%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #141414;
+  border: 1px solid #45151d;
+  border-radius: 18px;
+  padding: 40px 35px;
+  box-shadow: 0 15px 50px rgba(100, 0, 20, 0.2);
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #650e1c;
+  border-radius: 16px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.login-card h1 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.tabs {
+  display: flex;
+  background: #0c0c0c;
+  border-radius: 9px;
+  padding: 5px;
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  width: 50%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #999;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tabs button.active {
+  background: #690f20;
+  color: white;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-size: 13px;
+  color: #ddd;
+  margin-bottom: 8px;
+}
+
+form input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #0b0b0b;
+  color: white;
+  outline: none;
+}
+
+form input:focus {
+  border-color: #9b2035;
+}
+
+.submit-button {
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #790f25;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background: #a01833;
+}
+
+.footer {
+  text-align: center;
+  color: #666;
+  font-size: 11px;
+  margin-top: 28px;
+}
+.dashboard-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.dashboard-menu button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}

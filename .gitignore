@@ -1,0 +1,21 @@
+
+# Gizli bilgiler
+.env
+.env.*
+
+# .NET dosyaları
+**/bin/
+**/obj/
+**/Properties/launchSettings.json
+
+# React dosyaları
+**/node_modules/
+**/dist/
+
+# Veritabanı dosyaları
+*.db
+*.db-shm
+*.db-wal
+
+# Geliştirme ortamına ait gizli ayarlar
+**/appsettings.Development.json
